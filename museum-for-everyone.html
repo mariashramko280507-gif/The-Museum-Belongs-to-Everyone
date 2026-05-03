@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Museum Belongs to Everyone</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDFAF4;
+    --ink: #0F0F0D;
+    --red: #E03E2D;
+    --yellow: #F5C842;
+    --blue: #2D6BE4;
+    --green: #2DAE72;
+    --warm-gray: #EDE8DF;
+    --mid-gray: #9A9590;
+    --light-red: #FFF0EE;
+    --light-yellow: #FFFBEA;
+    --light-blue: #EEF3FF;
+    --light-green: #EDFAF4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--cream);
+  }
+
+  .nav-tabs { display: flex; height: 100%; }
+
+  .nav-tab {
+    height: 100%;
+    padding: 0 1.3rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: rgba(255,255,255,0.5);
+    border-bottom: 3px solid transparent;
+  }
+
+  .nav-tab:hover { color: white; }
+  .nav-tab.active { color: var(--yellow); border-bottom-color: var(--yellow); }
+
+  .page { display: none; padding-top: 56px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* HOME */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .hero-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-left h1 em {
+    font-style: italic;
+    color: var(--red);
+    background: var(--light-red);
+    padding: 0 0.15em;
+  }
+
+  .hero-left p { font-size: 1rem; line-height: 1.7; color: #444; max-width: 440px; }
+  .hero-right { padding-bottom: 0.5rem; }
+
+  .hero-right .eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--mid-gray);
+    margin-bottom: 1rem;
+  }
+
+  .hero-right p { font-size: 0.9rem; line-height: 1.7; color: #444; }
+
+  .petition-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .petition-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2rem;
+  }
+
+  .petition-header h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; }
+  .petition-header span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid-gray); }
+
+  .demands-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+
+  .demand-card {
+    padding: 1.6rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    border: 2px solid var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .demand-card:nth-child(1) { background: var(--light-red); }
+  .demand-card:nth-child(2) { background: var(--light-yellow); }
+  .demand-card:nth-child(3) { background: var(--light-blue); }
+  .demand-card:nth-child(4) { background: var(--light-green); }
+
+  .demand-card:hover { transform: translateY(-3px); box-shadow: 4px 4px 0 var(--ink); }
+
+  .demand-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 2.5rem;
+  }
+
+  .demand-card:nth-child(1) .demand-number { color: var(--red); }
+  .demand-card:nth-child(2) .demand-number { color: #B8940A; }
+  .demand-card:nth-child(3) .demand-number { color: var(--blue); }
+  .demand-card:nth-child(4) .demand-number { color: var(--green); }
+
+  .demand-text h3 { font-size: 0.82rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.4rem; }
+  .demand-text p { font-size: 0.82rem; line-height: 1.55; color: #444; }
+
+  .vote-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--ink);
+    padding: 1.5rem 2rem;
+  }
+
+  .vote-count { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--yellow); }
+  .vote-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+  .sign-btn {
+    margin-left: auto;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 2px solid var(--yellow);
+    padding: 0.9rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .sign-btn:hover { background: transparent; color: var(--yellow); }
+
+  /* MANIFESTO */
+  .manifesto-wrap { max-width: 720px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+
+  .manifesto-wrap .page-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--mid-gray);
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--warm-gray);
+  }
+
+  .manifesto-wrap h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; margin-bottom: 0.4rem; line-height: 1.15; }
+  .manifesto-wrap .subtitle { font-size: 0.85rem; color: var(--mid-gray); font-style: italic; margin-bottom: 3rem; }
+  .manifesto-wrap p { font-size: 1rem; line-height: 1.85; margin-bottom: 1.4rem; color: #2a2a28; }
+
+  .manifesto-wrap h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin: 3rem 0 1rem;
+    padding: 1.2rem 1.2rem 1rem;
+    border-left: 4px solid;
+  }
+
+  .manifesto-wrap h2.d1 { border-color: var(--red); background: var(--light-red); }
+  .manifesto-wrap h2.d2 { border-color: #B8940A; background: var(--light-yellow); }
+  .manifesto-wrap h2.d3 { border-color: var(--blue); background: var(--light-blue); }
+  .manifesto-wrap h2.d4 { border-color: var(--green); background: var(--light-green); }
+
+  .demand-label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.25rem; font-family: 'DM Sans', sans-serif; font-weight: 500; }
+  .d1 .demand-label { color: var(--red); }
+  .d2 .demand-label { color: #B8940A; }
+  .d3 .demand-label { color: var(--blue); }
+  .d4 .demand-label { color: var(--green); }
+
+  /* SHARED */
+  .page-wrap { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+  .page-wrap .page-header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .page-wrap .page-header h2 { font-family: 'Playfair Display', serif; font-size: 2rem; }
+
+  .location-pill {
+    font-size: 0.78rem;
+    color: var(--mid-gray);
+    border: 1px solid var(--warm-gray);
+    padding: 0.4rem 0.9rem;
+    background: white;
+  }
+
+  /* MUSEUMS */
+  .museums-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+  .museum-card {
+    background: white;
+    padding: 1.5rem;
+    border: 2px solid var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .museum-card:hover { transform: translateY(-3px); box-shadow: 4px 4px 0 var(--ink); }
+
+  .museum-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem; font-weight: 500; }
+  .museum-card:nth-child(1) .museum-tag { color: var(--red); }
+  .museum-card:nth-child(2) .museum-tag { color: var(--blue); }
+  .museum-card:nth-child(3) .museum-tag { color: var(--green); }
+  .museum-card:nth-child(4) .museum-tag { color: #B8940A; }
+  .museum-card:nth-child(5) .museum-tag { color: var(--red); }
+  .museum-card:nth-child(6) .museum-tag { color: var(--blue); }
+
+  .museum-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.3rem; line-height: 1.3; }
+  .museum-card .address { font-size: 0.75rem; color: var(--mid-gray); margin-bottom: 0.9rem; }
+  .stars { color: var(--yellow); font-size: 0.85rem; margin-bottom: 0.5rem; text-shadow: 0 0 1px #bbb; }
+  .review-snippet { font-size: 0.8rem; line-height: 1.55; color: #555; font-style: italic; }
+  .leave-review { display: inline-block; margin-top: 1rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); text-decoration: underline; cursor: pointer; }
+
+  /* EVENTS */
+  .events-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .event-row {
+    background: white;
+    padding: 1.2rem 1.5rem;
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    border: 2px solid var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+  }
+
+  .event-row:hover { transform: translateX(4px); box-shadow: -4px 0 0 var(--red); }
+
+  .event-date { text-align: center; }
+  .event-date .day { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1; color: var(--red); }
+  .event-date .month { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid-gray); }
+  .event-info h3 { font-size: 0.92rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .event-info p { font-size: 0.76rem; color: var(--mid-gray); }
+
+  .event-type { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em; padding: 0.3rem 0.8rem; border: 1.5px solid; font-weight: 500; white-space: nowrap; }
+  .event-type.free { color: var(--green); border-color: var(--green); background: var(--light-green); }
+  .event-type.talk { color: var(--blue); border-color: var(--blue); background: var(--light-blue); }
+  .event-type.tour { color: #B8940A; border-color: #B8940A; background: var(--light-yellow); }
+  .event-type.workshop { color: var(--red); border-color: var(--red); background: var(--light-red); }
+
+  .filter-row { display: flex; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; }
+
+  .filter-chip {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 1rem;
+    border: 1.5px solid var(--ink);
+    cursor: pointer;
+    transition: all 0.12s;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+
+  .filter-chip.active, .filter-chip:hover { background: var(--ink); color: var(--cream); }
+
+  /* THREAD */
+  .thread-input-area { border: 2px solid var(--ink); padding: 1.3rem; margin-bottom: 1.5rem; background: white; }
+
+  .thread-input-area textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    resize: none;
+    background: transparent;
+    color: var(--ink);
+    min-height: 80px;
+  }
+
+  .thread-input-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--warm-gray); }
+  .thread-input-footer span { font-size: 0.72rem; color: var(--mid-gray); text-transform: uppercase; letter-spacing: 0.07em; }
+
+  .post-btn {
+    background: var(--red);
+    color: white;
+    border: 2px solid var(--red);
+    padding: 0.5rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .post-btn:hover { background: transparent; color: var(--red); }
+
+  .thread-posts { display: flex; flex-direction: column; gap: 10px; }
+
+  .thread-post { background: white; padding: 1.4rem 1.5rem; border: 2px solid var(--ink); transition: box-shadow 0.15s; }
+  .thread-post:hover { box-shadow: 4px 4px 0 var(--warm-gray); }
+
+  .post-meta { display: flex; gap: 1rem; align-items: baseline; margin-bottom: 0.7rem; }
+  .post-author { font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; }
+  .post-time { font-size: 0.72rem; color: var(--mid-gray); }
+  .post-body { font-size: 0.88rem; line-height: 1.68; color: #333; }
+  .post-actions { display: flex; gap: 1.2rem; margin-top: 0.8rem; }
+  .post-action { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--mid-gray); cursor: pointer; transition: color 0.15s; }
+  .post-action:hover { color: var(--red); }
+
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(4rem);
+    background: var(--ink);
+    color: var(--yellow);
+    padding: 0.8rem 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 999;
+    border: 2px solid var(--yellow);
+  }
+
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; }
+    .demands-grid { grid-template-columns: 1fr; }
+    .museums-grid { grid-template-columns: 1fr; }
+    .nav-logo { display: none; }
+    .nav-tab { padding: 0 0.7rem; font-size: 0.68rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">The Museum Belongs to Everyone</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showPage('home')">Home</div>
+    <div class="nav-tab" onclick="showPage('manifesto')">Manifesto</div>
+    <div class="nav-tab" onclick="showPage('museums')">Museums</div>
+    <div class="nav-tab" onclick="showPage('events')">Events</div>
+    <div class="nav-tab" onclick="showPage('thread')">Discuss</div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-left">
+      <h1>The museum<br>belongs to <em>everyone.</em></h1>
+      <p>Museums were built on exclusion. We are here to change that. Read the manifesto, sign the petition, find exhibitions near you, and join the conversation.</p>
+    </div>
+    <div class="hero-right">
+      <p class="eyebrow">A manifesto for open access</p>
+      <p>We spent the 20th century fighting for what counts as art. It is time we spend the 21st fighting for who gets to see that art and on what terms.</p>
+    </div>
+  </div>
+
+  <div class="petition-section">
+    <div class="petition-header">
+      <h2>Four demands. Sign if you agree.</h2>
+      <span>Open petition · New York City</span>
+    </div>
+    <div class="demands-grid">
+      <div class="demand-card">
+        <div class="demand-number">I</div>
+        <div class="demand-text">
+          <h3>Art history in every school</h3>
+          <p>As a mandatory subject in the core curriculum, taught as a way to understand the world.</p>
+        </div>
+      </div>
+      <div class="demand-card">
+        <div class="demand-number">II</div>
+        <div class="demand-text">
+          <h3>Weekly museum visits</h3>
+          <p>Every school, from primary level, integrates regular visits so that museums become familiar, not intimidating.</p>
+        </div>
+      </div>
+      <div class="demand-card">
+        <div class="demand-number">III</div>
+        <div class="demand-text">
+          <h3>Free public programming</h3>
+          <p>Every exhibition accompanied by lectures, workshops, and open discussions that are free, and advertised to everyone.</p>
+        </div>
+      </div>
+      <div class="demand-card">
+        <div class="demand-number">IV</div>
+        <div class="demand-text">
+          <h3>Design for conversation</h3>
+          <p>Museums must actively encourage visitors to speak, debate, and share responses rather than enforce silence.</p>
+        </div>
+      </div>
+    </div>
+    <div class="vote-row">
+      <div class="vote-count" id="voteCount">2,847</div>
+      <div class="vote-label">people have<br>signed this petition</div>
+      <button class="sign-btn" onclick="handleSign()">Sign the petition</button>
+    </div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<div id="manifesto" class="page">
+  <div class="manifesto-wrap">
+    <div class="page-title">Full Manifesto</div>
+    <h1>The Museum Belongs to Everyone</h1>
+    <div class="subtitle">A Manifesto for Open Access</div>
+    <p>Walk into a museum and notice what happens to your body. You lower your voice without being asked to. You slow your step, keep your distance from the canvases, glance at the guard when you lean in too close. You came with a friend and you want to say something,  that you love this piece, that this one confuses you, that the other one reminds you of something from your life, but the silence is so thick and so enforced that the words die before they leave your mouth. You leave having said nothing, having absorbed nothing, with the vague but persistent feeling that this place was not built for someone like you.</p>
+    <p>To understand this feeling it is important to turn back and look at the history of the museum. It was not born as a public institution; instead, it was a sort of a trophy cabinet. The great collections of early modern Europe were royal possessions: the Louvre was the palace of French kings before it was a gallery, the Habsburgs amassed art as a demonstration of dynastic power, and the British Museum was built on the private collection of a wealthy physician before being expanded through centuries of colonial extraction. These objects were gathered to signal dominance, and access to them was a privilege extended selectively, if at all.</p>
+    <p>Public museums opened across Europe and America through the 18th and 19th centuries, and with them a specific ritual formed. The objects displayed were to be viewed in silence, at a distance, and with reverence. The atmosphere was modeled on the church and the aristocratic salon, spaces that had always communicated a deliberate distance between the sacred and the everyday, between those who belonged and the outsiders who merely entered. The objects on the walls were absolute and untouchable, meant to illuminate and to be praised, not questioned or spoken about in an ordinary voice. To visit a museum was to step out of the daily and the mundane and into a whole other world, with a whole other way of being.</p>
+    <p>The avant-garde movements of the 20th century were interested in destroying this template and its unnecessary spectacle. Among them was Dada, born from the collective psychological wreckage of the First World War. Dada made work that was deliberately absurd, offensive, and impossible to absorb into the existing canon, because they believed the canon and the institution that maintained it needed to be destroyed. When Marcel Duchamp submitted a factory-made urinal to an exhibition under the title <em>Fountain</em> in 1917, his gesture was a direct rupture in what counted as art and what the prerequisites for it were supposed to be. A urinal is not a traditionally aesthetic object, nor was it handcrafted or composed with any of the skills the institution had spent centuries worshipping. It was a direct attack on the rules the institution had formed around artistic production, and on the idea that art required a certain kind of maker, a certain kind of object, and a certain kind of space to exist in.</p>
+    <p>This resistance to the traditional way of appreciating art could also be traced in Constructivism. The Constructivists believed art should abandon galleries and museums entirely and fuse with everyday life in the form of posters, architecture, and industrial design. Art was meant to be made for ordinary people, for workers, not for the elite few. Artists like Rodchenko and Lissitzky put their work on factory walls, in workers' clubs, and on the street, because they understood the museum as the wrong container for something that was supposed to belong to everyone.</p>
+    <p>Both of these movements, and countless other avant-garde interventions, wanted to change what counted as art, what the museum was supposed to present, and for whom. However, by the end of the century, the urinal was behind glass in a climate-controlled room with a curator's note attached. Constructivist posters were framed and sold at auction for prices that would have horrified their makers. The avant-garde became the new canon, absorbed into the very institution it had set out to dismantle. And now we stand in front of a urinal in silence, with reverence, afraid to ask why it is there and what it means.</p>
+    <p>We spent the 20th century fighting for what counts as art. It is time we spend the 21st fighting for who gets to see that art and on what terms. The museum must be dismantled as an elitist institution with elitist rules and reopened to the public, made genuinely welcoming. It is our collective responsibility to ensure that the next generation walks into a museum the way we walk into a mall or a park, without a second thought. For that to become a reality, four things need to be put in place.</p>
+    <h2 class="d1"><span class="demand-label">Demand I</span>Art history as part of the core curriculum.</h2>
+    <p>Art history belongs in every school's core curriculum for the same reason mathematics and history do: it trains a mode of thinking that cannot be trained elsewhere. The stereotype of art history as the memorization of names and dates is a distortion of what the discipline actually is. Through sustained engagement with painting, sculpture, architecture, and visual culture, students encounter political systems, theological disputes, histories of empire and migration, transformations of labor and technology. They learn to describe what they see precisely, to situate objects historically, to ask what conditions made a work possible and what those conditions excluded. Most importantly, they learn that disagreement about meaning is not failure but the very substance of interpretation, and that art is meant to be discussed and debated, not silently admired from a distance. When you understand the conditions that produced a movement, you can speak about it with genuine comprehension, grasping its significance beyond form and brushwork. This is also not a curriculum that should be limited to the Western canon. The history of human visual culture is not a single tradition with occasional exotic detours, and teaching it as such only replaces one gatekeeping system with another. A Buddhist sculpture demands the same serious attention as a Michelangelo, and a Yoruba bronze carries the same historical complexity as a work from the Italian Renaissance.</p>
+    <h2 class="d2"><span class="demand-label">Demand II</span>Weekly museum visits as part of every school's program.</h2>
+    <p>Knowledge about art in a classroom is not the same as comfort inside a museum, and one cannot substitute for the other. A child who has studied Impressionism but has never stood in front of a canvas still carries the full weight of the museum's social anxiety the moment they walk through the door. Schools should integrate weekly visits to museums and galleries into the standard curriculum from primary level onward, not just as a special event or a reward, but as a routine. These visits are also where the knowledge built in mandatory art history classes comes to life. Children can apply what they have learned directly in front of the works themselves, debating meanings, noticing context, and forming interpretations while a teacher guides them through the process until it becomes second nature. What children experience as normal becomes, in adulthood, a normal practice. The goal is for a museum to feel familiar and accessible, and that familiarity cannot be achieved through a single annual field trip.</p>
+    <h2 class="d3"><span class="demand-label">Demand III</span>Commitment to public programming.</h2>
+    <p>Every exhibition a museum presents should be accompanied by a genuine program of public events, including lectures, workshops, and open discussions, scheduled regularly and available to anyone without a membership or a prior relationship with the institution. This programming must be free, or close enough to free that cost is never the reason someone does not come. And it must be advertised far beyond the institution's existing audience: posters in grocery stores, announcements on public transit, flyers in neighborhoods that are nowhere near the museum's usual catchment area. If a person has to already follow the right accounts or belong to the right mailing list to find out an event exists, the outreach has already failed. The institution must go to where people already are, rather than waiting for people to find their way in on their own.</p>
+    <h2 class="d4"><span class="demand-label">Demand IV</span>Museums must be redesigned for conversation.</h2>
+    <p>The long benches in the hallways of museums, wrapped in silence, carry a social convention of being mindful. Changing this historical convention requires a deliberate push from the institution itself: a small card on the bench that reads "what do you see? tell the person next to you," a booklet with open questions like "what is the first thing you looked at, and why," "what would you title this if the title were removed," or "what does this work make you feel, and do you think that was intentional." These prompts require no prior knowledge, only attention and a willingness to converse. The museum must stop designing for reverence and start designing for conversation, because art was never made to be absorbed in isolation by people too intimidated to open their mouths. It was meant to be discussed, to prompt thinking, and to inspire dialogue.</p>
+    <p style="margin-top:3rem; padding-top:2rem; border-top: 2px solid var(--ink);">With these four demands put into practice, I believe we can begin to reshape the relationship between art and the public. It is important to note that this manifesto is not arguing that museums are insignificant or that the objects displayed in them do not deserve serious attention. The argument is precisely the opposite: the current ritual in place for viewing these objects prevents most people from engaging with them critically and honestly. In order to move art forward, it is no longer sufficient to focus only on what is being made. We must also ask for whom it is being made, and how to reach them.</p>
+    <p>This democratization will not happen overnight. It is a long and gradual process, and these four practices are a first step rather than a complete solution. But that is also exactly the point. As these changes are put into practice, as more people begin to speak inside museums, as children grow up visiting galleries the way they visit parks, as art history classrooms become spaces for debate rather than memorization, we will learn more about what works and what still needs to change. The 20th century proved that art could be anything. Now we prove that it can be for anyone.</p>
+  </div>
+</div>
+
+<!-- MUSEUMS -->
+<div id="museums" class="page">
+  <div class="page-wrap">
+    <div class="page-header">
+      <h2>Museums & Galleries Near You</h2>
+      <div class="location-pill">📍 New York City</div>
+    </div>
+    <div class="filter-row">
+      <button class="filter-chip active">All</button>
+      <button class="filter-chip">Free Entry</button>
+      <button class="filter-chip">Contemporary</button>
+      <button class="filter-chip">Modern</button>
+      <button class="filter-chip">Photography</button>
+    </div>
+    <div class="museums-grid">
+      <div class="museum-card">
+        <div class="museum-tag">Modern Art</div>
+        <h3>MoMA — Museum of Modern Art</h3>
+        <div class="address">11 W 53rd St, Midtown Manhattan</div>
+        <div class="stars">★★★★☆</div>
+        <div class="review-snippet">"The collection is extraordinary but the crowds make it hard to actually look at anything. You end up photographing instead of seeing."</div>
+        <div class="leave-review" onclick="showToast('Review form coming soon')">+ Leave a review</div>
+      </div>
+      <div class="museum-card">
+        <div class="museum-tag">Contemporary Art</div>
+        <h3>The Whitney Museum</h3>
+        <div class="address">99 Gansevoort St, Meatpacking District</div>
+        <div class="stars">★★★★★</div>
+        <div class="review-snippet">"One of the most genuinely welcoming major museums in the city. The staff actually talks to you. The Biennial always starts a conversation."</div>
+        <div class="leave-review" onclick="showToast('Review form coming soon')">+ Leave a review</div>
+      </div>
+      <div class="museum-card">
+        <div class="museum-tag">Free Admission</div>
+        <h3>The Met — Metropolitan Museum</h3>
+        <div class="address">1000 Fifth Ave, Upper East Side</div>
+        <div class="stars">★★★★☆</div>
+        <div class="review-snippet">"Overwhelming in the best and worst way. You need a plan or you'll spend three hours in Egypt and never find the Impressionists."</div>
+        <div class="leave-review" onclick="showToast('Review form coming soon')">+ Leave a review</div>
+      </div>
+      <div class="museum-card">
+        <div class="museum-tag">Contemporary</div>
+        <h3>New Museum</h3>
+        <div class="address">235 Bowery, Lower East Side</div>
+        <div class="stars">★★★★☆</div>
+        <div class="review-snippet">"Small, punchy, and always showing something unexpected. The programming is some of the most accessible in the city."</div>
+        <div class="leave-review" onclick="showToast('Review form coming soon')">+ Leave a review</div>
+      </div>
+      <div class="museum-card">
+        <div class="museum-tag">Photography</div>
+        <h3>ICP — Int'l Center of Photography</h3>
+        <div class="address">79 Essex St, Lower East Side</div>
+        <div class="stars">★★★★☆</div>
+        <div class="review-snippet">"Consistently strong exhibitions and never feels as intimidating as larger institutions. The scale makes it actually enjoyable."</div>
+        <div class="leave-review" onclick="showToast('Review form coming soon')">+ Leave a review</div>
+      </div>
+      <div class="museum-card">
+        <div class="museum-tag">Free Admission</div>
+        <h3>Brooklyn Museum</h3>
+        <div class="address">200 Eastern Pkwy, Brooklyn</div>
+        <div class="stars">★★★★★</div>
+        <div class="review-snippet">"The most democratic museum in New York. First Saturdays alone has done more for access than anything the Met has ever tried."</div>
+        <div class="leave-review" onclick="showToast('Review form coming soon')">+ Leave a review</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<div id="events" class="page">
+  <div class="page-wrap">
+    <div class="page-header">
+      <h2>Upcoming Events</h2>
+      <div class="location-pill">📍 New York City · Next 30 days</div>
+    </div>
+    <div class="filter-row">
+      <button class="filter-chip active">All</button>
+      <button class="filter-chip">Free</button>
+      <button class="filter-chip">Talks</button>
+      <button class="filter-chip">Tours</button>
+      <button class="filter-chip">Workshops</button>
+    </div>
+    <div class="events-list">
+      <div class="event-row">
+        <div class="event-date"><div class="day">08</div><div class="month">May</div></div>
+        <div class="event-info">
+          <h3>Artist Talk: Who Gets to Tell the Story? Representation in Contemporary Collections</h3>
+          <p>The Whitney Museum · 7:00 PM · Doors open 6:30 PM</p>
+        </div>
+        <div class="event-type free">Free</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">11</div><div class="month">May</div></div>
+        <div class="event-info">
+          <h3>Open Collection Tour — No Prior Knowledge Required</h3>
+          <p>The Met · 2:00 PM · Guided 90 min tour, meet at main entrance</p>
+        </div>
+        <div class="event-type tour">Tour</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">15</div><div class="month">May</div></div>
+        <div class="event-info">
+          <h3>Workshop: How to Look at a Painting</h3>
+          <p>New Museum · 10:00 AM · Limited to 20 participants, free registration</p>
+        </div>
+        <div class="event-type workshop">Workshop</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">17</div><div class="month">May</div></div>
+        <div class="event-info">
+          <h3>Lunchtime Talk: Can Museums Actually Change?</h3>
+          <p>Brooklyn Museum · 12:30 PM · 45 minutes, free with admission</p>
+        </div>
+        <div class="event-type talk">Talk</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">22</div><div class="month">May</div></div>
+        <div class="event-info">
+          <h3>First Saturdays — Free Evening at the Brooklyn Museum</h3>
+          <p>Brooklyn Museum · 5:00 – 11:00 PM · Free entry, live programming</p>
+        </div>
+        <div class="event-type free">Free</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">24</div><div class="month">May</div></div>
+        <div class="event-info">
+          <h3>Discussion: Who Does the Museum Belong To?</h3>
+          <p>ICP · 3:00 PM · Open to all, no registration required</p>
+        </div>
+        <div class="event-type talk">Talk</div>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="day">29</div><div class="month">May</div></div>
+        <div class="event-info">
+          <h3>Family Workshop: Making Meaning Together</h3>
+          <p>MoMA · 11:00 AM · For children aged 6 and up, free</p>
+        </div>
+        <div class="event-type free">Free</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THREAD -->
+<div id="thread" class="page">
+  <div class="page-wrap">
+    <div class="page-header">
+      <h2>Discussion</h2>
+      <span style="font-size:0.78rem; color: var(--mid-gray); text-transform:uppercase; letter-spacing:0.08em;">Open conversation</span>
+    </div>
+    <div class="thread-input-area">
+      <textarea id="newPost" placeholder="Share a thought, a reaction, a question. No expertise required."></textarea>
+      <div class="thread-input-footer">
+        <span>Posting anonymously</span>
+        <button class="post-btn" onclick="submitPost()">Post</button>
+      </div>
+    </div>
+    <div class="thread-posts" id="threadPosts">
+      <div class="thread-post">
+        <div class="post-meta"><span class="post-author">Visitor from Brooklyn</span><span class="post-time">2 hours ago</span></div>
+        <div class="post-body">Went to MoMA last week for the first time in years and felt exactly what this manifesto describes. Stood in front of a Pollock for ten minutes wanting to say something to my friend but felt like I would be breaking some unspoken law. Why do we accept this as normal?</div>
+        <div class="post-actions"><span class="post-action" onclick="showToast('Liked')">♡ 14</span><span class="post-action">Reply</span></div>
+      </div>
+      <div class="thread-post">
+        <div class="post-meta"><span class="post-author">Art teacher, the Bronx</span><span class="post-time">5 hours ago</span></div>
+        <div class="post-body">The demand for weekly school visits resonates with me deeply. I teach middle school and whenever I take students to a gallery the transformation is immediate — they start talking, debating, pointing. The problem is we only do it twice a year because of budget constraints. That has to change.</div>
+        <div class="post-actions"><span class="post-action" onclick="showToast('Liked')">♡ 31</span><span class="post-action">Reply</span></div>
+      </div>
+      <div class="thread-post">
+        <div class="post-meta"><span class="post-author">Anonymous</span><span class="post-time">Yesterday</span></div>
+        <div class="post-body">I studied art history for four years and I still feel out of place in certain museums. It is not about knowledge. It is about the architecture of the space, the lighting, the silence, the way the guards look at you. It is designed to make you feel observed.</div>
+        <div class="post-actions"><span class="post-action" onclick="showToast('Liked')">♡ 47</span><span class="post-action">Reply</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const tabs = ['home','manifesto','museums','events','thread'];
+    document.querySelectorAll('.nav-tab')[tabs.indexOf(id)].classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  let votes = 2847;
+  let signed = false;
+
+  function handleSign() {
+    if (signed) { showToast('Already signed!'); return; }
+    signed = true;
+    votes++;
+    document.getElementById('voteCount').textContent = votes.toLocaleString();
+    showToast('Thank you for signing');
+  }
+
+  function submitPost() {
+    const text = document.getElementById('newPost').value.trim();
+    if (!text) return;
+    const post = document.createElement('div');
+    post.className = 'thread-post';
+    post.innerHTML = `<div class="post-meta"><span class="post-author">You</span><span class="post-time">Just now</span></div><div class="post-body">${text}</div><div class="post-actions"><span class="post-action">♡ 0</span></div>`;
+    document.getElementById('threadPosts').prepend(post);
+    document.getElementById('newPost').value = '';
+    showToast('Posted');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      this.closest('.filter-row').querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
